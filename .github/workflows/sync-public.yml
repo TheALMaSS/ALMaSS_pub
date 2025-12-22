@@ -27,6 +27,12 @@ jobs:
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
 
+      - name: Remove files not intended for public repo
+        run: |
+          rm -rf .github
+          git add -A
+          git commit -m "Remove private files for public sync" --allow-empty
+
       - name: Push to public repository
         run: |
           git remote add public git@github.com:TheALMaSS/ALMaSS_pub.git
