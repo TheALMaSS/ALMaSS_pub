@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-  # Optional: allow manual triggering
   workflow_dispatch:
 
 jobs:
@@ -14,7 +13,14 @@ jobs:
       - name: Checkout private repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Full history for proper sync
+          fetch-depth: 0
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
 
       - name: Configure Git
         run: |
@@ -23,5 +29,5 @@ jobs:
 
       - name: Push to public repository
         run: |
-          git remote add public https://x-access-token:${{ secrets.ALMASS_PUB_TOKEN }}@github.com/TheALMaSS/ALMaSS_pub.git
-          git push public main:main --force
+          git remote add public git@github.com:TheALMaSS/ALMaSS_pub.git
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" git push public main:main --force
