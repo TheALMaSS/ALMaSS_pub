@@ -1,0 +1,113 @@
+/*!
+\page hare_references Hare model — references
+
+\brief Literature underpinning the ALMaSS European brown hare (\em Lepus \em europaeus) model.
+
+These are the primary sources cited from the in-code documentation. Each entry
+carries a Doxygen \\anchor; in-code comments link to it with, for example,
+<tt>\\ref HareRef_Hacklander2002a "Hacklander et al. (2002a)"</tt>, which renders
+as a clickable cross-reference to this page.
+
+The provenance tags used throughout the code follow the Formal Model baseline
+(Topping & Duan, current baseline): <b>[G]</b> = data-grounded (value taken from
+the cited measurement study) and <b>[C]</b> = calibrated (value set by tuning
+model behaviour; <em>not</em> a measured biological constant).
+
+\note If the project's Doxyfile is later configured with a BibTeX file
+(<tt>CITE_BIB_FILES</tt>), these <tt>\\ref</tt> links can be migrated to native
+<tt>\\cite</tt> commands without changing the citation text.
+
+\section hare_ref_list References
+
+\anchor HareRef_Abildgaard1972
+Abildgård, F., Andersen, J., & Barndorff-Nielsen, O. (1972). The hare population
+(\em Lepus \em europaeus Pallas) of Illumø island, Denmark: a report on the
+analysis of the data from 1957–1970. \em Danish \em Review \em of \em Game
+\em Biology 6, 1–32.
+
+\anchor HareRef_Andersen1947
+Andersen, J. (1947). Træk af harens spiseseddel. \em Dansk \em Jagttidende 2, 22–25.
+
+\anchor HareRef_Belovsky1984
+Belovsky, G.E. (1984). Snowshoe hare optimal foraging and its implications for
+population dynamics. \em Theoretical \em Population \em Biology 25, 235–264.
+doi:10.1016/0040-5809(84)90009-1
+
+\anchor HareRef_DeAngelis2003
+DeAngelis, D.L., & Mooij, W.M. (2003). In praise of mechanistically-rich models.
+In: \em Models \em in \em Ecosystem \em Science, Princeton University Press, 63–82.
+
+\anchor HareRef_Grimm2006
+Grimm, V., et al. (2006). A standard protocol for describing individual-based and
+agent-based models. \em Ecological \em Modelling 198, 115–126.
+doi:10.1016/j.ecolmodel.2006.04.023
+
+\anchor HareRef_Hacklander2002a
+Hacklander, K., Arnold, W., & Ruf, T. (2002a). Postnatal development and
+thermoregulation in the precocial European hare (\em Lepus \em europaeus).
+\em Journal \em of \em Comparative \em Physiology \em B 172, 183–190.
+
+\anchor HareRef_Hacklander2002b
+Hacklander, K., Tataruch, F., & Ruf, T. (2002b). The effect of dietary fat content
+on lactation energetics in the European hare (\em Lepus \em europaeus).
+\em Physiological \em and \em Biochemical \em Zoology 75, 19–28.
+
+\anchor HareRef_Hansen1992
+Hansen, K. (1992). Reproduction in European hare in Danish farmland.
+\em Acta \em Theriologica 37, 27–40.
+
+\anchor HareRef_McNab1988
+McNab, B.K. (1988). Complications inherent in scaling the basal rate of metabolism
+in mammals. \em Quarterly \em Review \em of \em Biology 63, 25–54.
+
+\anchor HareRef_Mowat1965
+Mowat, D.N., Fulkerson, R.S., Tossell, W.E., & Winch, J.E. (1965). The in vitro
+digestibility and protein content of leaf and stem proportions of forages.
+\em Canadian \em Journal \em of \em Plant \em Science 45, 321–331.
+
+\anchor HareRef_Pielowski1971a
+Pielowski, Z. (1971a). The individual growth curve of the hare.
+\em Acta \em Theriologica 16, 79–88.
+
+\anchor HareRef_Pielowski1971b
+Pielowski, Z. (1971b). Length of life of the hare. \em Acta \em Theriologica 16, 89–94.
+
+\anchor HareRef_Rizzotto1997
+Rizzotto, M., & Focardi, S. (1997). A physiologically-based model of a
+self-motivated hare in relation to its ecology. \em Ecological \em Modelling 95, 191–209.
+
+\anchor HareRef_Robbins1993
+Robbins, C.T. (1993). \em Wildlife \em Feeding \em and \em Nutrition. Academic Press.
+
+\anchor HareRef_Stillman2001
+Stillman, R.A., et al. (2001). Predicting shorebird mortality and population size
+under different regimes of shellfishery management. \em Journal \em of \em Applied
+\em Ecology 38, 857–868.
+
+\anchor HareRef_Taylor1982
+Taylor, C.R., Heglund, N.C., & Maloiy, G.M.O. (1982). Energetics and mechanics of
+terrestrial locomotion. I. Metabolic energy consumption as a function of speed and
+body size in birds and mammals. \em Journal \em of \em Experimental \em Biology 97, 1–21.
+
+\anchor HareRef_ToppingOdderskaer2004
+Topping, C.J., & Odderskaer, P. (2004). Modeling the influence of temporal and
+spatial factors on the assessment of impacts of pesticides on skylarks.
+\em Environmental \em Toxicology \em and \em Chemistry 23, 509–520. doi:10.1897/02-524a
+
+\anchor HareRef_Topping2010
+Topping, C.J., Hoye, T.T., & Olesen, C.R. (2010). Opening the black box —
+development, testing and documentation of a mechanistically rich agent-based model.
+\em Ecological \em Modelling 221, 245–255. doi:10.1016/j.ecolmodel.2009.09.014
+(Appendix II provides the energetic and growth equations referred to in the code.)
+
+\anchor HareRef_Topping2022FM
+Topping, C.J., Kondrup Marcussen, L., Thomsen, P., & Chetcuti, J. (2022). The Formal
+Model article format. \em Food \em and \em Ecological \em Systems \em Modelling
+\em Journal 3, e91024.
+
+\anchor HareRef_ToppingDuan2024b
+Topping, C.J., & Duan, X. (2024b). Managing large and complex population operations
+with agent-based models: the ALMaSS Population_Manager. \em Food \em and \em
+Ecological \em Systems \em Modelling \em Journal 5. doi:10.3897/fmj.5.117593
+
+*/

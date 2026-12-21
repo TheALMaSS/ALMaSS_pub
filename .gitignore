@@ -1,0 +1,13 @@
+.vs/
+.vscode/
+CMakeSettings.json
+build
+out
+Folder.DotSettings.user
+launch_schema.json
+.idea/
+/ALMaSS/x64/Debug
+/ALMaSS/ALMaSS.vcxproj
+/ALMaSS/ALMaSS.vcxproj.user
+/ALMaSS/ALMaSS.vcxproj.filters
+/ALMaSS.slnx
