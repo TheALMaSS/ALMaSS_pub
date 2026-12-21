@@ -126,6 +126,20 @@ assessment groups, eCAGs (`JSON_CAGS_FILENAME`), which group active ingredients 
 product application is turned into doses of its eCAGs, which the engine then follows in soil, plants, pollen and nectar.
 The working directory holds a Danish set of these files and an *Osmia bicornis* configuration that uses them.
 
+<h2>Authors and citation</h2>
+
+Authors: Christopher John Topping, who started ALMaSS, and Xiaodong Duan, Social-Ecological Systems Simulation Centre,
+Department of Agroecology, Aarhus University, Denmark.
+
+Contributors to version 1.0: Elżbieta Ziółkowska (landscape generation and flower resource model), Geoffrey Brian
+Groom (landscape generation), Luna Kondrup Marcussen (crop modelling), Elena Fini (crop and flower resource models),
+Trine Poulsen, Bjarke Damsgaard Eriksen and Liyan Xie (pesticide modelling), all at Aarhus University, and Florian
+Schunck (Osnabrück University, Germany; BufferGUTS toxicity for *Osmia bicornis*). The species models build on the
+work of the authors of their model papers, and earlier contributors are named in the source files.
+
+If you use ALMaSS, please cite: Duan, X., Topping, C.J. ALMaSS 1.0: an open multi-species agent-based simulation
+system for agricultural landscapes. SoftwareX (submitted). `CITATION.cff` gives the citation in machine-readable form.
+
 <h2>Licence</h2>
 
 ALMaSS is distributed under the BSD 3-Clause licence (`LICENSE`). The libraries it includes in `lib/`

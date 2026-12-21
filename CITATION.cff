@@ -1,0 +1,36 @@
+# Authors: Xiaodong Duan and Christopher John Topping. CFF 1.2.0 has no field for contributors; they are listed in
+# README.md (Authors and citation).
+# TODO before release: release date, final repository URL, Zenodo DOI, article year.
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software and the article below."
+title: "ALMaSS: Animal, Landscape and Man Simulation System"
+version: "1.0.0"
+date-released: "2026-12-31"   # TODO
+license: BSD-3-Clause
+repository-code: "https://github.com/TheALMaSS/ALMaSS_pub"   # TODO
+abstract: >-
+  ALMaSS simulates animal populations in agricultural landscapes: seven species models run on one shared daily
+  landscape and farming simulation with crop management plans, weather-driven vegetation and soil water, and
+  optional pesticide fate.
+keywords:
+  - agent-based model
+  - agricultural landscape
+  - population dynamics
+  - pesticide risk assessment
+authors:
+  - family-names: Duan
+    given-names: Xiaodong
+    affiliation: "Social-Ecological Systems Simulation Centre, Department of Agroecology, Aarhus University, Denmark"
+  - family-names: Topping
+    given-names: Christopher John
+    affiliation: "Social-Ecological Systems Simulation Centre, Department of Agroecology, Aarhus University, Denmark"
+preferred-citation:
+  type: article
+  title: "ALMaSS 1.0: an open multi-species agent-based simulation system for agricultural landscapes"
+  authors:
+    - family-names: Duan
+      given-names: Xiaodong
+    - family-names: Topping
+      given-names: Christopher John
+  journal: "SoftwareX"
+  year: 2027   # TODO
