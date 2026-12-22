@@ -9498,8 +9498,14 @@ void Landscape::BuildPesticideCandidateTable() {
 				for (const auto& p : pesticideProducts) {
 					if (!p.contains("pesticide_type") || p["pesticide_type"] != typeStr) continue;
 					if (!p.contains("treatments") || !p["treatments"].contains(cropStr)) continue;
+					// A product flagged organic_eligible is drawn by organic farms only, and the others by
+					// conventional farms only. Molluscicides are the exception: all of them are ferric phosphate
+					// slug pellets, which are approved for organic farming and are also what conventional farms
+					// use, so conventional farms may draw them too. Without this, a conventional farm has no
+					// molluscicide at all.
 					const bool organicEligible = p.value("organic_eligible", 0) != 0;
-					if (organicEligible != organicFarm) continue;
+					const bool alsoConventional = organicEligible && pesticideType == PesticideType::Molluscicide;
+					if (organicEligible != organicFarm && !(alsoConventional && !organicFarm)) continue;
 					if (!p.contains("probabilities") || !p["probabilities"].contains(cropStr)) continue;
 					const double w = p["probabilities"][cropStr].get<double>();
 					if (w <= 0.0) continue;

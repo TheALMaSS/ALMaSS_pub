@@ -3048,15 +3048,23 @@ bool Farm::applyPesticideImpl(LE* field, double /*a_user*/, int days, PesticideT
 
 	int isGranular = product["isgranular"].get<int>();
 
-	Pesticide::DriftVectorType::Id driftVectorType =
-		Pesticide::GetPesticideDriftVector(field->m_CropType);
-
 	Pesticide::Queues::Id pestQueue = Pesticide::Queues::Spray;
 
 	if (pesticideType == PesticideType::SeedCoating)
 		pestQueue = Pesticide::Queues::SeedCoating;
 	else if (isGranular > 0)
 		pestQueue = Pesticide::Queues::Granular;
+
+	// The drift pattern follows the kind of application. A spray uses the field spray-drift table, which
+	// deposits the whole dose (most of it on the field itself). The dust tables chosen by crop describe only
+	// the small part of a seed coating or of granules that leaves the drill; the engine adds the part that
+	// stays on the field for those two queues only, so a spray must not use them. Granules have their own
+	// dust table, which does not depend on the crop.
+	Pesticide::DriftVectorType::Id driftVectorType = Pesticide::DriftVectorType::RautmannField;
+	if (pestQueue == Pesticide::Queues::SeedCoating)
+		driftVectorType = Pesticide::GetPesticideDriftVector(field->m_CropType);
+	else if (pestQueue == Pesticide::Queues::Granular)
+		driftVectorType = Pesticide::DriftVectorType::DustDriftGranules;
 
 	// Only a spray puts pesticide on animals in the element (overspray flag + per-eCAG applied record read by
 	// the topical exposure). Seed coating and granules enter the engine below but are not overspray.

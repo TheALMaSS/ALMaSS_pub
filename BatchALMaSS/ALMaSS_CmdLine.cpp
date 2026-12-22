@@ -343,6 +343,17 @@ int main(int argc, char* argv[])
 
     if (l_pest_enable_pesticide_engine.value()) {
 	    g_ALandscape->InitPesticideEngine();
+	    // With the engine on, a spray is recorded as a product treatment and handed to the engine; the simple
+	    // effects of the spray event (the fixed mortality of beetles and spiders after an insecticide, the
+	    // reduction of field insects and of weeds) are not applied. In the default build only Osmia bicornis
+	    // responds to the residues, so for any other species the sprays then have no effect at all.
+	    if (g_Species != TOP_Osmia && g_Species != TOP_NoSpecies) {
+		    const char* msg = "PEST_ENABLE_PESTICIDE_ENGINE is true, but in the default build only Osmia bicornis "
+			    "responds to pesticide residues. For this species the sprays now have no effect: the simple "
+			    "responses to the spray event are switched off with the engine on. See README.md, section Pesticides.";
+		    g_msg->Warn(WARN_FILE, msg, "");
+		    cerr << "Warning: " << msg << endl;
+	    }
     }
 
 	g_ALandscape->SetThePopManagerList(&g_PopulationManagerList);

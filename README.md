@@ -126,6 +126,13 @@ assessment groups, eCAGs (`JSON_CAGS_FILENAME`), which group active ingredients 
 product application is turned into doses of its eCAGs, which the engine then follows in soil, plants, pollen and nectar.
 The working directory holds a Danish set of these files and an *Osmia bicornis* configuration that uses them.
 
+In this release only the *Osmia bicornis* model responds to the residues that the engine follows. With the engine on, a
+spray is recorded as a product treatment and handed to the engine, and the simple effects of the spray event that apply
+with the engine off are not applied: the fixed mortality of *Bembidion lampros* and *Erigone atra* after an insecticide,
+and the reduction of field insects and of weeds. Switching the engine on for another species therefore removes the
+effect of sprays instead of adding exposure; ALMaSS writes a warning to the error file in that case. The residue
+responses of the other models are compile-time options in `ALMaSSDefines.h` and are off in this release.
+
 <h2>Authors and citation</h2>
 
 Authors: Christopher John Topping, who started ALMaSS, and Xiaodong Duan, Social-Ecological Systems Simulation Centre,

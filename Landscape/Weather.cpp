@@ -310,7 +310,9 @@ void Weather::readWeatherFileHourly(int NoHours, int NoDays, int version, ifstre
   double soilTemp2, volumetricSoilWater2;   // layer 2, optional trailing columns
 
   // these are used to calculate the average value (except the rain) for a day
-  double sum_temp = 0.0, sum_rain = 0.0, sum_wind = 0.0, sum_winddir = 0.0, sum_winddir8 = 0.0, sum_soiltemp = 0.0, sum_snow = 0.0, sum_humidity = 0.0, sum_radiation = 0.0;
+  double sum_temp = 0.0, sum_rain = 0.0, sum_wind = 0.0, sum_soiltemp = 0.0, sum_snow = 0.0, sum_humidity = 0.0, sum_radiation = 0.0;
+  // Components of the day's wind vector (speed times the cosine and the sine of the direction), for the daily direction.
+  double sum_wind_x = 0.0, sum_wind_y = 0.0, sum_dir_x = 0.0, sum_dir_y = 0.0;
   double sum_soilwater = 0.0;
   double sum_soiltemp2 = 0.0, sum_soilwater2 = 0.0;
   m_rain.resize(NoDays);
@@ -440,7 +442,7 @@ void Weather::readWeatherFileHourly(int NoHours, int NoDays, int version, ifstre
 		  sum_temp = 0.0;
 		  sum_radiation = 0.0;
 		  sum_wind = 0.0;
-		  sum_winddir = 0.0;
+		  sum_wind_x = 0.0; sum_wind_y = 0.0; sum_dir_x = 0.0; sum_dir_y = 0.0;
 
 		  sum_soiltemp = 0.0;
 		  sum_snow = 0.0;
@@ -464,7 +466,8 @@ void Weather::readWeatherFileHourly(int NoHours, int NoDays, int version, ifstre
 	  m_wind_h.at(index).at(hour_counter) = Wind;
 	  sum_wind += Wind;
 	  m_winddir_h.at(index).at(hour_counter) = Winddir;
-	  sum_winddir += Winddir;
+	  sum_wind_x += Wind * cos(Winddir); sum_wind_y += Wind * sin(Winddir);
+	  sum_dir_x += cos(Winddir); sum_dir_y += sin(Winddir);
 
 	  m_temp_h.at(index).at(hour_counter) = Temp;
 	  sum_temp += Temp;
@@ -495,10 +498,18 @@ void Weather::readWeatherFileHourly(int NoHours, int NoDays, int version, ifstre
 		
 		m_wind[ index ] = sum_wind/24.0;
 		/**
-		 * @todo we need to consider what to use for wind direction, for now it is the averay in 24 hours.
-		 * 
+		 * The daily wind direction is the direction of the day's mean wind vector. The file gives the
+		 * direction as an angle in radians (east = 0, anticlockwise, the direction the wind blows towards).
+		 * Angles cannot be averaged directly: hours at 350 and 10 degrees would average to 180 degrees, the
+		 * opposite direction. On a day without wind the mean of the hourly directions is used instead.
 		 */
-		m_WindDirRadians[index] = sum_winddir/24.0;
+		{
+			double mean_x = sum_wind_x, mean_y = sum_wind_y;
+			if (mean_x == 0.0 && mean_y == 0.0) { mean_x = sum_dir_x; mean_y = sum_dir_y; }
+			double dir = (mean_x == 0.0 && mean_y == 0.0) ? 0.0 : atan2(mean_y, mean_x);
+			if (dir < 0.0) dir += 2.0 * M_PI;
+			m_WindDirRadians[index] = dir;
+		}
 		if (m_WindDirRadians[index]>=M_PI*5/4 && m_WindDirRadians[index]<M_PI*7/4) m_winddir[index] = 2; // South
 		else if (m_WindDirRadians[index]>=M_PI*3/4 && m_WindDirRadians[index]<M_PI*5/4) m_winddir[index] = 3; // West
 		else if (m_WindDirRadians[index]>=M_PI/4 && m_WindDirRadians[index]<M_PI*3/4) m_winddir[index] = 0; // North

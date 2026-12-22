@@ -469,14 +469,16 @@ const double kDriftConstants[DriftVectorType::Count] = {
     0.9996221664  // DustDriftSeedCoatingCereals
 };
 
-// The four wind directions as raster steps: 0 = N, 1 = W, 2 = S, 3 = E.
+// The raster step of the drift for a wind direction code. The code is the direction the wind blows towards
+// (Weather: 0 = north, 1 = east, 2 = south, 3 = west), so the drift moves in that direction. Row 0 of the map
+// is its northern edge: north is decreasing y and east is increasing x.
 void windVec(int dir, int& dx, int& dy)
 {
     switch (dir) {
-        case 0: dx = 0;  dy = 1;  break;
-        case 1: dx = -1; dy = 0;  break;
-        case 2: dx = 0;  dy = -1; break;
-        default: dx = 1; dy = 0;  break;
+        case 0: dx = 0;  dy = -1; break; // towards north
+        case 1: dx = 1;  dy = 0;  break; // towards east
+        case 2: dx = 0;  dy = 1;  break; // towards south
+        default: dx = -1; dy = 0; break; // towards west
     }
 }
 
@@ -570,7 +572,10 @@ void PesticideEngineCPU::buildWashoffTables()
                 double Pi = 0.0;
                 if (LAI != 0.0)
                     Pi = alpha * LAI * (1.0 - (1.0 / (1.0 + (SC * Pk / (alpha * LAI)))));
-                double Rw = w * SC * (Pk - Pi);
+                // Rw is the share of the on-plant residue that the rain moves to the soil. The formula is
+                // linear in rain, so for very soluble substances it passes 1 after a few millimetres; the
+                // share is limited to 1 (all of the residue), otherwise the on-plant residue turns negative.
+                double Rw = std::min(1.0, w * SC * (Pk - Pi));
                 m_rainWashoff[p][k * 100 + j] = Rw;
             }
         }
