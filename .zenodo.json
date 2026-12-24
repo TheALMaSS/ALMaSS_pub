@@ -1,0 +1,91 @@
+{
+  "title": "ALMaSS 1.0: Animal, Landscape and Man Simulation System",
+  "upload_type": "software",
+  "description": "<p>ALMaSS (Animal, Landscape and Man Simulation System) simulates animal populations in agricultural landscapes. Seven species models run on one shared daily landscape and farming simulation with crop management plans, weather-driven vegetation and soil water, and optional pesticide fate: <em>Folsomia candida</em> (Collembola), <em>Bembidion lampros</em>, <em>Erigone atra</em>, skylark, brown hare, field vole and <em>Osmia bicornis</em>.</p><p>This record holds the C++ source code of version 1.0, with the bundled third-party libraries. It builds with CMake into a command-line program for batch runs and an optional graphical interface; see <code>README.md</code>.</p><p>To run the models you also need the input files (Danish example landscape DK_ID300, crop management plans, configurations and a worked example): https://github.com/TheALMaSS/ALMaSS_working_dir</p><p>Contributors to version 1.0 are listed in <code>README.md</code>. If you use ALMaSS, please cite: Duan, X., Topping, C.J. ALMaSS 1.0: an open multi-species agent-based simulation system for agricultural landscapes. SoftwareX (submitted).</p>",
+  "creators": [
+    {
+      "name": "Duan, Xiaodong",
+      "affiliation": "Social-Ecological Systems Simulation Centre, Department of Agroecology, Aarhus University, Denmark",
+      "orcid": "0000-0003-2345-4155"
+    },
+    {
+      "name": "Topping, Christopher John",
+      "affiliation": "Social-Ecological Systems Simulation Centre, Department of Agroecology, Aarhus University, Denmark",
+      "orcid": "0000-0003-0874-7603"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Ziółkowska, Elżbieta",
+      "affiliation": "Aarhus University, Denmark",
+      "orcid": "0000-0002-7213-2200",
+      "type": "Researcher"
+    },
+    {
+      "name": "Groom, Geoffrey Brian",
+      "affiliation": "Aarhus University, Denmark",
+      "orcid": "0000-0003-3820-6621",
+      "type": "Researcher"
+    },
+    {
+      "name": "Marcussen, Luna Kondrup",
+      "affiliation": "Aarhus University, Denmark",
+      "type": "Researcher"
+    },
+    {
+      "name": "Fini, Elena",
+      "affiliation": "Aarhus University, Denmark",
+      "type": "Researcher"
+    },
+    {
+      "name": "Poulsen, Trine",
+      "affiliation": "Aarhus University, Denmark",
+      "type": "Researcher"
+    },
+    {
+      "name": "Eriksen, Bjarke Damsgaard",
+      "affiliation": "Aarhus University, Denmark",
+      "type": "Researcher"
+    },
+    {
+      "name": "Xie, Liyan",
+      "affiliation": "Aarhus University, Denmark",
+      "type": "Researcher"
+    },
+    {
+      "name": "Schunck, Florian",
+      "affiliation": "Osnabrück University, Germany",
+      "type": "Researcher"
+    }
+  ],
+  "license": "bsd-3-clause",
+  "access_right": "open",
+  "keywords": [
+    "ALMaSS",
+    "agent-based model",
+    "agricultural landscape",
+    "population dynamics",
+    "pesticide risk assessment"
+  ],
+  "language": "eng",
+  "communities": [
+    {
+      "identifier": "almass"
+    }
+  ],
+  "grants": [
+    {
+      "id": "10.13039/501100000780::101135213"
+    },
+    {
+      "id": "10.13039/501100000780::101135005"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/TheALMaSS/ALMaSS_working_dir",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset"
+    }
+  ]
+}
