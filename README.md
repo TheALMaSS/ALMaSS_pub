@@ -147,6 +147,9 @@ work of the authors of their model papers, and earlier contributors are named in
 If you use ALMaSS, please cite: Duan, X., Topping, C.J. ALMaSS 1.0: an open multi-species agent-based simulation
 system for agricultural landscapes. SoftwareX (submitted). `CITATION.cff` gives the citation in machine-readable form.
 
+Version 1.0.0 is archived on Zenodo: code https://doi.org/10.5281/zenodo.25606412, inputs
+https://doi.org/10.5281/zenodo.25606429.
+
 <h2>Licence</h2>
 
 ALMaSS is distributed under the BSD 3-Clause licence (`LICENSE`). The libraries it includes in `lib/`
