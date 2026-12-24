@@ -1,11 +1,12 @@
 # Authors: Xiaodong Duan and Christopher John Topping. CFF 1.2.0 has no field for contributors; they are listed in
 # README.md (Authors and citation).
-# The Zenodo DOI of this release is added here after the release has been archived.
+# The doi below is the Zenodo record of version 1.0.0; 10.5281/zenodo.25606411 always points to the latest version.
 cff-version: 1.2.0
 message: "If you use this software, please cite both the software and the article below."
 title: "ALMaSS: Animal, Landscape and Man Simulation System"
 version: "1.0.0"
 date-released: "2026-12-24"
+doi: 10.5281/zenodo.25606412
 license: BSD-3-Clause
 repository-code: "https://github.com/TheALMaSS/ALMaSS_pub"
 abstract: >-
